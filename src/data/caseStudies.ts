@@ -179,8 +179,8 @@ export const caseStudies: CaseStudy[] = [
     subtitle: "Automating RFP Response at UnitedHealth Group",
     year: "2026",
     role: "Forward Deployed AI/ML Engineer",
-    status: "Current",
-    duration: "Feb 2026 to present",
+    status: "Shipped",
+    duration: "Feb 2026 to Dec 2026",
     team: "Enterprise AI/ML Team",
     layout: "newspaper",
     overview:
@@ -235,9 +235,9 @@ export const caseStudies: CaseStudy[] = [
     title: "Archv",
     subtitle: "AI-Powered Document Review for Regulated Industries",
     year: "2025",
-    role: "CEO & Co-Founder",
-    status: "Active",
-    duration: "2025 to present",
+    role: "Founder",
+    status: "Exited",
+    duration: "Sep 2025 to Feb 2026",
     team: "3 engineers, 1 designer",
     layout: "newspaper",
     overview:

@@ -14,7 +14,7 @@ vi.mock("@/components/transitions/TransitionLink", () => ({
 
 afterEach(cleanup);
 
-const NOW = "2026-09";
+const NOW = "2026-12";
 
 describe("Timeline", () => {
   it("runs the cards oldest to newest left to right, education first as the earliest entry", () => {
@@ -25,7 +25,7 @@ describe("Timeline", () => {
     expect(screen.getByText(`${EDUCATION.degree}, ${EDUCATION.field}`)).toBeTruthy();
   });
 
-  it("opens every role's case study inside its project window on the Projects page, and Cactus to Projects", () => {
+  it("opens every role's case study inside its project window on the Projects page", () => {
     render(<Timeline roles={ROLES} education={EDUCATION} now={NOW} />);
     const hrefs = screen.getAllByRole("link").map((a) => a.getAttribute("href"));
     for (const r of ROLES) {
@@ -35,7 +35,6 @@ describe("Timeline", () => {
       expect(hrefs, r.key).toContain(`/projects?open=${project?.slug}&tab=case`);
       expect(hrefs, r.key).not.toContain(studyHref(r.study));
     }
-    expect(hrefs).toContain("/projects");
     const studyLinks = hrefs.filter((h) => h?.includes("&tab=case"));
     expect(studyLinks.length).toBe(ROLES.filter((r) => r.study).length);
   });

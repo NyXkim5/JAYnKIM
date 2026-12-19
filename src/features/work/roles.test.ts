@@ -3,7 +3,7 @@ import { findStudy } from "@/data/caseStudies";
 import { assignLanes, buildAxis, EDUCATION, formatMonth, monthIndex, ROLES, sortNewestFirst } from "./roles";
 
 const banned = /\b(signed|customers?|pilots?|early users|first users|active users|paying)\b/i;
-const NOW = "2026-09";
+const NOW = "2026-12";
 
 describe("timeline data", () => {
   it("lists roles newest first", () => {
@@ -36,9 +36,8 @@ describe("timeline data", () => {
 describe("axis geometry", () => {
   it("puts overlapping roles in different lanes and lone roles in lane zero", () => {
     const lanes = assignLanes(ROLES, NOW);
-    expect(lanes.get("stealth")).not.toBe(lanes.get("optum"));
+    expect(lanes.get("monolith")).not.toBe(lanes.get("collective"));
     expect(lanes.get("archv")).not.toBe(lanes.get("optum"));
-    expect(lanes.get("archv")).not.toBe(lanes.get("cactus"));
     expect(lanes.get("medvanta")).toBe(0);
   });
 
@@ -53,8 +52,7 @@ describe("axis geometry", () => {
       expect(s.colStart).toBeLessThanOrEqual(s.colEnd);
       expect(s.colEnd).toBeLessThan(axis.cols);
     }
-    expect(axis.spans.find((s) => s.key === "optum")).toMatchObject({ colStart: 21, colEnd: 28, current: true });
-    expect(axis.spans.find((s) => s.key === "cactus")).toMatchObject({ colStart: 19, colEnd: 23, current: false });
+    expect(axis.spans.find((s) => s.key === "optum")).toMatchObject({ colStart: 21, colEnd: 31, current: false });
   });
 
   it("clamps spans that end after now instead of running off the axis", () => {
